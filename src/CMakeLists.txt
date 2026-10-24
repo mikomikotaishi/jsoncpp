@@ -5,3 +5,8 @@ endif()
 if(JSONCPP_WITH_TESTS OR JSONCPP_WITH_FUZZING)
     add_subdirectory(test_lib_json)
 endif()
+
+#install the example
+if(JSONCPP_WITH_MODULE)
+    add_subdirectory(modules)
+endif()
