@@ -101,10 +101,12 @@ static inline bool InRange(double d, T min, U max) {
          (upperIsExact ? d <= upper : d < upper);
 }
 #else  // if !defined(JSON_USE_INT64_DOUBLE_CONVERSION)
+#if defined(JSON_HAS_INT64)
 static inline double integerToDouble(Json::UInt64 value) {
   return static_cast<double>(Int64(value / 2)) * 2.0 +
          static_cast<double>(Int64(value & 1));
 }
+#endif // if defined(JSON_HAS_INT64)
 
 template <typename T> static inline double integerToDouble(T value) {
   return static_cast<double>(value);
